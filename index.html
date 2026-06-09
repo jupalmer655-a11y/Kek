@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Знаешь ли ты Анатолия?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-live="polite">
+      <div class="aurora aurora-one"></div>
+      <div class="aurora aurora-two"></div>
+
+      <section class="screen screen-start is-active" id="screen-start">
+        <p class="eyebrow">Секретный квиз 2026</p>
+        <h1 class="hero-title">
+          <span>Знаешь</span>
+          <span>ли ты</span>
+          <span>Анатолия?</span>
+        </h1>
+        <p class="hero-copy">5 уровней · 1 правильный путь · большой приз</p>
+
+        <article class="prize-card" aria-label="Главный приз">
+          <div class="phone-visual" aria-hidden="true">
+            <span class="camera camera-one"></span>
+            <span class="camera camera-two"></span>
+            <span class="camera camera-three"></span>
+            <span class="phone-shine"></span>
+          </div>
+          <div class="prize-card-content">
+            <span>Главный приз</span>
+            <strong>iPhone 17</strong>
+            <small>Desert Orange · специально для тебя</small>
+          </div>
+        </article>
+
+        <div class="dots" aria-label="5 уровней">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <button class="primary-button" type="button" id="start-button">
+          <span class="play-icon">▶</span>
+          Начать игру
+        </button>
+      </section>
+
+      <section class="screen screen-level" id="screen-level">
+        <p class="level-label">Уровень</p>
+        <strong class="level-number" id="level-number">1</strong>
+        <span class="level-total">из 5</span>
+      </section>
+
+      <section class="screen screen-question" id="screen-question">
+        <div class="progress-line" aria-hidden="true">
+          <span id="progress-fill"></span>
+        </div>
+
+        <article class="question-card">
+          <span class="question-badge" id="question-badge">Вопрос 1</span>
+          <h2 id="question-text">Вопрос загружается...</h2>
+
+          <div class="timer-wrap" aria-label="Таймер">
+            <div class="timer-ring" id="timer-ring">
+              <strong id="timer-count">15</strong>
+            </div>
+            <span>секунд</span>
+          </div>
+
+          <p class="feedback" id="feedback" role="status"></p>
+          <div class="answers" id="answers"></div>
+        </article>
+      </section>
+
+      <section class="screen screen-complete" id="screen-complete">
+        <div class="confetti" id="confetti" aria-hidden="true"></div>
+        <div class="bolt" aria-hidden="true">⚡</div>
+        <h2>Уровень пройден!</h2>
+        <p id="level-result">+100 XP · Всего: 100 XP</p>
+        <button class="primary-button" type="button" id="next-level-button">Уровень 2 →</button>
+      </section>
+
+      <section class="screen screen-final" id="screen-final">
+        <p class="eyebrow gold">Все уровни пройдены</p>
+        <h2>Игра пройдена, Оля! 🏆</h2>
+        <p class="final-copy">Ты знаешь Анатолия лучше, чем он сам</p>
+
+        <article class="prize-card final-prize" aria-label="Финальный приз">
+          <div class="phone-visual" aria-hidden="true">
+            <span class="camera camera-one"></span>
+            <span class="camera camera-two"></span>
+            <span class="camera camera-three"></span>
+            <span class="phone-shine"></span>
+          </div>
+          <div class="prize-card-content">
+            <span>Финальный приз</span>
+            <strong>iPhone 17</strong>
+            <small>Desert Orange · специально для тебя</small>
+          </div>
+        </article>
+
+        <div class="stats-grid">
+          <div>
+            <strong id="final-levels">5/5</strong>
+            <span>уровней</span>
+          </div>
+          <div>
+            <strong id="final-xp">500</strong>
+            <span>XP набрано</span>
+          </div>
+          <div>
+            <strong>♡</strong>
+            <span>от Анатолия</span>
+          </div>
+        </div>
+
+        <button class="ghost-button" type="button" id="certificate-button">Официальный сертификат</button>
+        <button class="chest-button" type="button" id="chest-button" aria-expanded="false">
+          <span>🎁</span>
+          Секретный сундук
+        </button>
+        <p class="secret-message" id="secret-message" hidden>
+          Сертификат активирован: победитель получает право выбрать вечер, подарок и плейлист.
+        </p>
+        <button class="primary-button replay-button" type="button" id="replay-button">Играть снова</button>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
