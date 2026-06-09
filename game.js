@@ -1,11 +1,13 @@
 const GAME = {
   playerName: "Оля",
   heroName: "Анатолий",
+  heroNameAccusative: "Анатолия",
+  heroNameGenitive: "Анатолия",
   xpPerLevel: 100,
   levels: [
     {
       seconds: 15,
-      question: "Анатолий прислал голосовое на 4 минуты. Ты:",
+      question: "{hero} прислал голосовое на 4 минуты. Ты:",
       answers: [
         "Слушаю со скоростью 2x",
         "Слушаю внимательно, каждое слово",
@@ -13,11 +15,11 @@ const GAME = {
       ],
       correct: 1,
       feedback: "Именно так! Ты его понимаешь с полуслова.",
-      wrong: "Почти, но Анатолий любит, когда его слушают внимательно.",
+      wrong: "Почти, но {hero} любит, когда его слушают внимательно.",
     },
     {
       seconds: 15,
-      question: "Какой ответ Анатолий ждет на вопрос «как дела?»",
+      question: "Какой ответ {hero} ждет на вопрос «как дела?»",
       answers: [
         "Нормально",
         "Сначала мем, потом подробности",
@@ -29,7 +31,7 @@ const GAME = {
     },
     {
       seconds: 14,
-      question: "Анатолий сказал «я уже выхожу». Что это значит?",
+      question: "{hero} сказал «я уже выхожу». Что это значит?",
       answers: [
         "Он уже на улице",
         "Он ищет ключи и заряжает телефон",
@@ -49,7 +51,7 @@ const GAME = {
       ],
       correct: 1,
       feedback: "В точку. Личные детали решают.",
-      wrong: "Анатолий ценит, когда подарок сделан именно для него.",
+      wrong: "{hero} ценит, когда подарок сделан именно для него.",
     },
     {
       seconds: 13,
@@ -81,6 +83,10 @@ const elements = {
   questionText: document.querySelector("#question-text"),
   timerRing: document.querySelector("#timer-ring"),
   timerCount: document.querySelector("#timer-count"),
+  heroNameTitle: document.querySelector("#hero-name-title"),
+  finalTitle: document.querySelector("#final-title"),
+  finalCopy: document.querySelector("#final-copy"),
+  heartLabel: document.querySelector("#heart-label"),
   feedback: document.querySelector("#feedback"),
   answers: document.querySelector("#answers"),
   progressFill: document.querySelector("#progress-fill"),
@@ -104,6 +110,8 @@ const state = {
 };
 
 const answerLetters = ["A", "B", "C", "D"];
+
+applyPersonalization();
 
 function setScreen(screenName) {
   Object.values(screens).forEach((screen) => screen.classList.remove("is-active"));
@@ -140,7 +148,7 @@ function showQuestion() {
   state.secondsLeft = level.seconds;
 
   elements.questionBadge.textContent = `Вопрос ${state.levelIndex + 1}`;
-  elements.questionText.textContent = level.question;
+  elements.questionText.textContent = personalize(level.question);
   elements.feedback.textContent = "";
   elements.feedback.className = "feedback";
   elements.progressFill.style.width = `${(state.levelIndex / GAME.levels.length) * 100}%`;
@@ -181,7 +189,7 @@ function selectAnswer(index, button) {
   if (!isCorrect) {
     button.classList.add("is-wrong");
     button.disabled = true;
-    elements.feedback.textContent = level.wrong;
+    elements.feedback.textContent = personalize(level.wrong);
     elements.feedback.className = "feedback is-bad";
     return;
   }
@@ -190,7 +198,7 @@ function selectAnswer(index, button) {
   state.xp += GAME.xpPerLevel;
   clearTimer();
   button.classList.add("is-correct");
-  elements.feedback.textContent = level.feedback;
+  elements.feedback.textContent = personalize(level.feedback);
   elements.feedback.className = "feedback is-good";
   disableAnswers();
 
@@ -293,7 +301,7 @@ elements.replayButton.addEventListener("click", resetGame);
 elements.certificateButton.addEventListener("click", () => {
   elements.secretMessage.hidden = false;
   elements.secretMessage.textContent =
-    "Официальный сертификат: Оля прошла 5/5 уровней и получает статус главного эксперта по Анатолию.";
+    `Официальный сертификат: ${GAME.playerName} прошла 5/5 уровней и получает статус главного эксперта по ${GAME.heroNameGenitive}.`;
 });
 
 elements.chestButton.addEventListener("click", () => {
@@ -304,3 +312,19 @@ elements.chestButton.addEventListener("click", () => {
   elements.secretMessage.textContent =
     "Секретный сундук открыт: внутри вечер без дел, любимая еда и обещанный приз.";
 });
+
+function applyPersonalization() {
+  document.title = `Знаешь ли ты ${GAME.heroNameAccusative}?`;
+  elements.heroNameTitle.textContent = `${GAME.heroNameAccusative}?`;
+  elements.finalTitle.textContent = `Игра пройдена, ${GAME.playerName}! 🏆`;
+  elements.finalCopy.textContent = `Ты знаешь ${GAME.heroNameAccusative} лучше, чем он сам`;
+  elements.heartLabel.textContent = `от ${GAME.heroNameGenitive}`;
+}
+
+function personalize(text) {
+  return text
+    .replaceAll("{hero}", GAME.heroName)
+    .replaceAll("{heroAccusative}", GAME.heroNameAccusative)
+    .replaceAll("{heroGenitive}", GAME.heroNameGenitive)
+    .replaceAll("{player}", GAME.playerName);
+}

@@ -209,7 +209,7 @@ button {
   position: relative;
   width: 108px;
   height: 144px;
-  overflow: hidden;
+  overflow: visible;
   background:
     radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.58), transparent 7%),
     linear-gradient(135deg, #ffb36f, #e55b26 50%, #b73a1c);
@@ -259,10 +259,11 @@ button {
 
 .phone-shine {
   position: absolute;
-  inset: -38px auto auto -24px;
-  width: 76px;
-  height: 190px;
+  inset: 6px auto auto 10px;
+  width: 34px;
+  height: 128px;
   background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
   transform: rotate(22deg);
 }
 

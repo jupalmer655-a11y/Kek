@@ -19,7 +19,8 @@ python3 -m http.server 8080
 
 Основные тексты и механика находятся в `game.js`:
 
-- `playerName` и `heroName` — имена участников;
+- `playerName`, `heroName`, `heroNameAccusative`, `heroNameGenitive` — имена участников
+  для разных фраз;
 - `xpPerLevel` — сколько XP начисляется за уровень;
 - `levels` — список уровней с вопросами, ответами, таймером и индексом правильного ответа.
 
